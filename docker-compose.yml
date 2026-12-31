@@ -1,0 +1,17 @@
+services:
+  slack-bridge:
+    build: ./bridge
+    image: local/slack-mm-bridge:1
+    restart: unless-stopped
+    env_file: .env            # tokens (chmod 600)
+    environment:
+      MM_URL: http://mattermost:8065            # Mattermost URL as seen from this container
+      MM_TEAM: your-team                        # Mattermost team name (from the URL)
+      PAIRS: "mm-channel:slack-channel"         # mattermost-channel:slack-channel, comma-separated
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [mattermost_default]
+networks:
+  mattermost_default:     # the network of your Mattermost compose stack
+    external: true

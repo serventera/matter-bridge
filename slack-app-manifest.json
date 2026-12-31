@@ -1,0 +1,19 @@
+{
+  "display_information": {
+    "name": "Mattermost Bridge",
+    "description": "Relays messages between Slack and Mattermost"
+  },
+  "features": {
+    "bot_user": { "display_name": "mattermost-bridge", "always_online": true }
+  },
+  "oauth_config": {
+    "scopes": {
+      "bot": ["channels:history", "channels:read", "chat:write", "users:read"]
+    }
+  },
+  "settings": {
+    "event_subscriptions": { "bot_events": ["message.channels"] },
+    "socket_mode_enabled": true,
+    "org_deploy_enabled": false
+  }
+}
